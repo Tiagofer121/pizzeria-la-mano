@@ -1,0 +1,1405 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Pizzería La Mano</title>
+
+<!-- ============================================================
+     FUENTES
+============================================================ -->
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=Oswald:wght@300;400;600&family=Lora:ital,wght@0,400;1,400;1,600&display=swap" rel="stylesheet"/>
+
+<style>
+/* ============================================================
+   ██████████████████████████████████████████████████████████
+   ██  ZONA NO EDITABLE — ESTILOS BASE Y ANIMACIONES        ██
+   ██████████████████████████████████████████████████████████
+============================================================ */
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  /* ── COLORES EDITABLES ── ver Zona Editable más abajo */
+  --rojo:       #C0392B;
+  --rojo-dark:  #922B21;
+  --oro:        #D4A017;
+  --oro-light:  #F0C040;
+  --crema:      #FDF6E3;
+  --cafe:       #3E1F00;
+  --cafe-light: #6B3A1F;
+  --gris:       #2C2C2C;
+  --blanco:     #FFFDF7;
+  --sombra:     rgba(0,0,0,0.45);
+}
+
+html { scroll-behavior: smooth; }
+body {
+  font-family: 'Lora', Georgia, serif;
+  background: var(--cafe);
+  color: var(--cafe);
+  overflow-x: hidden;
+}
+
+/* ── Scrollbar ── */
+::-webkit-scrollbar { width: 8px; }
+::-webkit-scrollbar-track { background: var(--cafe); }
+::-webkit-scrollbar-thumb { background: var(--oro); border-radius: 4px; }
+
+/* ── Animaciones ── */
+@keyframes fadeInDown {
+  from { opacity:0; transform:translateY(-40px); }
+  to   { opacity:1; transform:translateY(0); }
+}
+@keyframes fadeInUp {
+  from { opacity:0; transform:translateY(40px); }
+  to   { opacity:1; transform:translateY(0); }
+}
+@keyframes fadeIn {
+  from { opacity:0; }
+  to   { opacity:1; }
+}
+@keyframes rotateSlow {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+@keyframes flamePulse {
+  0%,100% { text-shadow: 0 0 10px #ff6b00, 0 0 20px #ff3300; }
+  50%      { text-shadow: 0 0 25px #ffaa00, 0 0 50px #ff6600; }
+}
+@keyframes slideIn {
+  from { opacity:0; transform:translateX(60px); }
+  to   { opacity:1; transform:translateX(0); }
+}
+@keyframes popIn {
+  0%   { transform:scale(0.7); opacity:0; }
+  80%  { transform:scale(1.05); }
+  100% { transform:scale(1); opacity:1; }
+}
+@keyframes shimmer {
+  0%   { background-position: -200% center; }
+  100% { background-position: 200% center; }
+}
+@keyframes bounce {
+  0%,100% { transform:translateY(0); }
+  50%      { transform:translateY(-8px); }
+}
+@keyframes sizzle {
+  0%,100% { opacity:1; transform:scale(1); }
+  50%      { opacity:0.7; transform:scale(1.02); }
+}
+
+/* ============================================================
+   ██  SECCIÓN HERO / INICIO
+============================================================ */
+#hero {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  background: #1a0a00;
+}
+
+/* Fondo pizza con overlay */
+#hero .hero-bg {
+  position: absolute; inset: 0;
+  background-image: url('https://images.unsplash.com/photo-1513104890138-7c749659a591?w=1600&q=80');
+  background-size: cover;
+  background-position: center;
+  filter: brightness(0.35) saturate(1.3);
+  transform: scale(1.05);
+  animation: sizzle 6s ease-in-out infinite;
+}
+
+/* Textura de vignette */
+#hero::after {
+  content:'';
+  position:absolute; inset:0;
+  background: radial-gradient(ellipse at center, transparent 30%, rgba(0,0,0,0.7) 100%);
+  pointer-events:none;
+}
+
+/* Orla decorativa superior */
+#hero .orla {
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 6px;
+  background: linear-gradient(90deg, var(--rojo), var(--oro), var(--rojo), var(--oro), var(--rojo));
+}
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+  padding: 2rem;
+}
+
+.hero-badge {
+  display: inline-block;
+  font-family: 'Oswald', sans-serif;
+  font-size: 0.75rem;
+  letter-spacing: 0.35em;
+  color: var(--oro);
+  border: 1px solid var(--oro);
+  padding: 0.3rem 1.2rem;
+  margin-bottom: 1.2rem;
+  text-transform: uppercase;
+  animation: fadeInDown 0.8s ease both;
+}
+
+.hero-title {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(3.5rem, 10vw, 8rem);
+  font-weight: 900;
+  color: var(--blanco);
+  line-height: 0.9;
+  animation: fadeInDown 1s ease 0.2s both;
+}
+.hero-title span {
+  display: block;
+  color: var(--oro-light);
+  font-style: italic;
+  animation: flamePulse 3s ease-in-out infinite;
+}
+
+.hero-subtitle {
+  font-family: 'Lora', serif;
+  font-style: italic;
+  font-size: clamp(1rem, 2.5vw, 1.4rem);
+  color: rgba(255,255,255,0.75);
+  margin: 1.2rem 0 2.5rem;
+  animation: fadeInUp 1s ease 0.4s both;
+}
+
+.hero-divider {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  margin-bottom: 2rem;
+  animation: fadeIn 1s ease 0.6s both;
+}
+.hero-divider::before,
+.hero-divider::after {
+  content:'';
+  width: 80px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--oro));
+}
+.hero-divider::after {
+  background: linear-gradient(90deg, var(--oro), transparent);
+}
+.hero-divider-icon {
+  font-size: 1.4rem;
+  animation: rotateSlow 8s linear infinite;
+}
+
+.btn-carta {
+  display: inline-block;
+  font-family: 'Oswald', sans-serif;
+  font-size: 1rem;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--cafe);
+  background: linear-gradient(135deg, var(--oro-light), var(--oro));
+  border: none;
+  padding: 1rem 3rem;
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.2s, box-shadow 0.2s;
+  animation: fadeInUp 1s ease 0.8s both;
+  clip-path: polygon(8px 0%, 100% 0%, calc(100% - 8px) 100%, 0% 100%);
+}
+.btn-carta::before {
+  content:'';
+  position:absolute; inset:0;
+  background: linear-gradient(135deg, transparent 40%, rgba(255,255,255,0.3) 50%, transparent 60%);
+  background-size: 200% 100%;
+  animation: shimmer 3s infinite;
+}
+.btn-carta:hover {
+  transform: translateY(-3px) scale(1.03);
+  box-shadow: 0 10px 30px rgba(212,160,23,0.5);
+}
+.btn-carta:active { transform: translateY(0) scale(0.98); }
+
+/* Scroll indicator */
+.scroll-hint {
+  position: absolute;
+  bottom: 2rem;
+  left: 50%;
+  transform: translateX(-50%);
+  color: rgba(255,255,255,0.4);
+  font-size: 0.7rem;
+  letter-spacing: 0.2em;
+  font-family: 'Oswald', sans-serif;
+  animation: bounce 2s ease-in-out infinite;
+  z-index: 2;
+}
+
+/* ============================================================
+   ██  MODAL CARTA
+============================================================ */
+#modal-overlay {
+  display: none;
+  position: fixed; inset: 0;
+  z-index: 1000;
+  background: rgba(10,4,0,0.92);
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+}
+#modal-overlay.active {
+  display: block;
+  animation: fadeIn 0.3s ease;
+}
+
+#modal-carta {
+  max-width: 900px;
+  margin: 2rem auto;
+  padding: 0 1rem 4rem;
+  animation: fadeInUp 0.4s ease;
+}
+
+/* Encabezado de carta */
+.carta-header {
+  text-align: center;
+  padding: 3rem 2rem 1.5rem;
+  position: relative;
+}
+.carta-header::before {
+  content:'';
+  display:block;
+  height: 4px;
+  background: linear-gradient(90deg, transparent, var(--oro), var(--rojo), var(--oro), transparent);
+  margin-bottom: 2rem;
+}
+.carta-nombre {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(2.5rem, 7vw, 5rem);
+  font-weight: 900;
+  font-style: italic;
+  color: var(--oro-light);
+  text-shadow: 2px 2px 0 var(--rojo-dark);
+  line-height: 1;
+}
+.carta-subtitulo {
+  font-family: 'Oswald', sans-serif;
+  letter-spacing: 0.4em;
+  font-size: 0.7rem;
+  color: rgba(255,220,100,0.6);
+  margin-top: 0.5rem;
+  text-transform: uppercase;
+}
+.carta-ornamento {
+  font-size: 1.8rem;
+  margin: 0.8rem 0;
+  opacity: 0.7;
+}
+.carta-header::after {
+  content:'';
+  display:block;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--oro), transparent);
+  margin-top: 2rem;
+}
+
+/* Botón cerrar */
+.btn-cerrar {
+  position: fixed;
+  top: 1rem;
+  right: 1rem;
+  z-index: 1100;
+  background: var(--rojo);
+  color: white;
+  border: none;
+  width: 44px; height: 44px;
+  border-radius: 50%;
+  font-size: 1.3rem;
+  cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+  transition: background 0.2s, transform 0.2s;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.5);
+}
+.btn-cerrar:hover { background: var(--rojo-dark); transform: scale(1.1) rotate(90deg); }
+
+/* ── Secciones de menú ── */
+.menu-seccion {
+  margin: 2.5rem 0 0;
+  background: rgba(255,248,220,0.04);
+  border: 1px solid rgba(212,160,23,0.2);
+  border-radius: 2px;
+  overflow: hidden;
+}
+
+.seccion-titulo {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 1rem 1.5rem;
+  background: linear-gradient(135deg, rgba(192,57,43,0.25), rgba(62,31,0,0.6));
+  border-bottom: 1px solid rgba(212,160,23,0.3);
+  cursor: pointer;
+  user-select: none;
+  transition: background 0.2s;
+}
+.seccion-titulo:hover { background: linear-gradient(135deg, rgba(192,57,43,0.4), rgba(62,31,0,0.7)); }
+
+.seccion-emoji {
+  font-size: 1.6rem;
+  flex-shrink: 0;
+}
+.seccion-nombre {
+  font-family: 'Oswald', sans-serif;
+  font-size: clamp(1rem, 3vw, 1.4rem);
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  color: var(--oro-light);
+  text-transform: uppercase;
+  flex: 1;
+}
+.seccion-chevron {
+  color: var(--oro);
+  font-size: 1rem;
+  transition: transform 0.3s;
+  flex-shrink: 0;
+}
+.menu-seccion.open .seccion-chevron { transform: rotate(180deg); }
+
+/* Lista de items */
+.seccion-items {
+  display: none;
+  padding: 0.5rem 0 1rem;
+}
+.menu-seccion.open .seccion-items { display: block; animation: fadeInUp 0.3s ease; }
+
+.menu-item {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  padding: 0.85rem 1.5rem;
+  border-bottom: 1px dashed rgba(212,160,23,0.12);
+  gap: 1rem;
+  transition: background 0.15s;
+  cursor: pointer;
+  position: relative;
+}
+.menu-item:last-child { border-bottom: none; }
+.menu-item:hover { background: rgba(212,160,23,0.07); }
+.menu-item.selected { background: rgba(192,57,43,0.2); }
+.menu-item.selected::before {
+  content: '✓';
+  position: absolute;
+  left: 0.4rem;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--oro);
+  font-size: 0.9rem;
+  font-weight: bold;
+}
+
+.item-info { flex: 1; }
+.item-nombre {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(0.95rem, 2vw, 1.05rem);
+  color: var(--blanco);
+  font-weight: 700;
+}
+.item-desc {
+  font-family: 'Lora', serif;
+  font-style: italic;
+  font-size: 0.8rem;
+  color: rgba(255,248,200,0.5);
+  margin-top: 0.2rem;
+  line-height: 1.4;
+}
+.item-precio {
+  font-family: 'Oswald', sans-serif;
+  font-size: clamp(0.95rem, 2vw, 1.05rem);
+  font-weight: 600;
+  color: var(--oro);
+  white-space: nowrap;
+  padding-top: 0.1rem;
+}
+
+/* ── Carrito flotante ── */
+#carrito-bar {
+  display: none;
+  position: fixed;
+  bottom: 0; left: 0; right: 0;
+  z-index: 1200;
+  background: linear-gradient(135deg, var(--rojo-dark), #8B0000);
+  padding: 0;
+  animation: fadeInUp 0.3s ease;
+  box-shadow: 0 -4px 30px rgba(0,0,0,0.6);
+}
+#carrito-bar.visible { display: block; }
+
+.carrito-inner {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 0.8rem 1.2rem;
+}
+
+.carrito-resumen {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+.carrito-items-list {
+  flex: 1;
+  font-family: 'Lora', serif;
+  font-size: 0.8rem;
+  color: rgba(255,230,180,0.85);
+  font-style: italic;
+}
+.carrito-total {
+  font-family: 'Oswald', sans-serif;
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: var(--oro-light);
+  white-space: nowrap;
+}
+
+.btn-pedir {
+  font-family: 'Oswald', sans-serif;
+  font-size: 0.9rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: white;
+  background: #25D366;
+  border: none;
+  padding: 0.7rem 1.5rem;
+  cursor: pointer;
+  border-radius: 30px;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  transition: background 0.2s, transform 0.2s, box-shadow 0.2s;
+  white-space: nowrap;
+  box-shadow: 0 4px 15px rgba(37,211,102,0.4);
+}
+.btn-pedir:hover {
+  background: #1ebe5d;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(37,211,102,0.6);
+}
+.btn-pedir:active { transform: scale(0.97); }
+
+.btn-limpiar {
+  font-family: 'Oswald', sans-serif;
+  font-size: 0.7rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: rgba(255,200,200,0.6);
+  background: none;
+  border: 1px solid rgba(255,150,150,0.3);
+  padding: 0.3rem 0.7rem;
+  cursor: pointer;
+  border-radius: 3px;
+  transition: all 0.2s;
+}
+.btn-limpiar:hover { color: white; border-color: white; }
+
+/* ── Modal nombre ── */
+#modal-nombre {
+  display: none;
+  position: fixed; inset: 0;
+  z-index: 2000;
+  background: rgba(0,0,0,0.85);
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+}
+#modal-nombre.active { display: flex; animation: fadeIn 0.25s ease; }
+
+.nombre-box {
+  background: linear-gradient(160deg, #2a0e00, #1a0800);
+  border: 1px solid var(--oro);
+  max-width: 420px;
+  width: 100%;
+  padding: 2.5rem 2rem;
+  text-align: center;
+  animation: popIn 0.35s ease;
+  position: relative;
+}
+.nombre-box::before {
+  content:'';
+  display:block;
+  height:3px;
+  background: linear-gradient(90deg, var(--rojo), var(--oro), var(--rojo));
+  position:absolute; top:0; left:0; right:0;
+}
+.nombre-box h3 {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.6rem;
+  font-style: italic;
+  color: var(--oro-light);
+  margin-bottom: 0.4rem;
+}
+.nombre-box p {
+  font-size: 0.85rem;
+  color: rgba(255,248,200,0.55);
+  font-style: italic;
+  margin-bottom: 1.5rem;
+}
+.nombre-box input {
+  width: 100%;
+  font-family: 'Playfair Display', serif;
+  font-size: 1.1rem;
+  font-style: italic;
+  padding: 0.8rem 1rem;
+  background: rgba(255,248,220,0.07);
+  border: 1px solid rgba(212,160,23,0.4);
+  border-radius: 2px;
+  color: var(--blanco);
+  text-align: center;
+  outline: none;
+  transition: border-color 0.2s;
+  margin-bottom: 1.2rem;
+}
+.nombre-box input::placeholder { color: rgba(255,248,200,0.25); }
+.nombre-box input:focus { border-color: var(--oro); }
+
+.btn-confirmar {
+  width: 100%;
+  font-family: 'Oswald', sans-serif;
+  font-size: 0.95rem;
+  font-weight: 600;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--cafe);
+  background: linear-gradient(135deg, var(--oro-light), var(--oro));
+  border: none;
+  padding: 0.9rem;
+  cursor: pointer;
+  transition: opacity 0.2s, transform 0.2s;
+  clip-path: polygon(6px 0%, 100% 0%, calc(100% - 6px) 100%, 0% 100%);
+}
+.btn-confirmar:hover { opacity: 0.9; transform: translateY(-1px); }
+
+/* ── Toast ── */
+#toast {
+  position: fixed;
+  bottom: 90px;
+  right: 1rem;
+  z-index: 3000;
+  background: var(--rojo);
+  color: white;
+  font-family: 'Oswald', sans-serif;
+  font-size: 0.85rem;
+  letter-spacing: 0.05em;
+  padding: 0.7rem 1.2rem;
+  border-radius: 3px;
+  opacity: 0;
+  transform: translateY(10px);
+  transition: all 0.3s;
+  pointer-events: none;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.4);
+}
+#toast.show { opacity: 1; transform: translateY(0); }
+
+/* ── Responsive ── */
+@media (max-width: 600px) {
+  .carrito-resumen { gap: 0.6rem; }
+  .carrito-items-list { width: 100%; order: 3; }
+  .menu-item { padding: 0.75rem 1rem; }
+  .seccion-titulo { padding: 0.8rem 1rem; }
+  #modal-carta { padding: 0 0.5rem 5rem; }
+  .carta-header { padding: 2rem 1rem 1rem; }
+  .btn-cerrar { top: 0.5rem; right: 0.5rem; }
+}
+
+/* ============================================================
+   ██  FIN ZONA NO EDITABLE
+============================================================ */
+</style>
+</head>
+<body>
+
+<!-- ============================================================
+     ██████████████████████████████████████████████████████████
+     ██  ZONA EDITABLE — INFORMACIÓN DEL LOCAL               ██
+     ██████████████████████████████████████████████████████████
+
+     ▸ Busca "EDITABLE:" para encontrar cada punto modificable.
+     ▸ NO toques nada fuera de estos comentarios.
+
+============================================================ -->
+
+<!-- ============================================================
+     SECCIÓN 1 — HERO / PORTADA
+     EDITABLE: nombre, slogan, subtítulo
+============================================================ -->
+<section id="hero">
+  <div class="hero-bg"></div>
+  <div class="orla"></div>
+
+  <div class="hero-content">
+    <div class="hero-badge">
+      <!-- EDITABLE: texto del badge superior -->
+      ✦ Desde 2010 · Hecho con amor ✦
+    </div>
+
+    <h1 class="hero-title">
+      <!-- EDITABLE: línea 1 del título -->
+      Pizzería
+      <!-- EDITABLE: nombre en oro (línea 2, va en cursiva dorada) -->
+      <span>La Mano</span>
+    </h1>
+
+    <p class="hero-subtitle">
+      <!-- EDITABLE: slogan principal -->
+      Masa artesanal · Horno de piedra · Sabor de verdad
+    </p>
+
+    <div class="hero-divider">
+      <span class="hero-divider-icon">🍕</span>
+    </div>
+
+    <button class="btn-carta" onclick="abrirCarta()">
+      <!-- EDITABLE: texto del botón -->
+      🍽️ &nbsp; Ver la Carta
+    </button>
+  </div>
+
+  <div class="scroll-hint">▼ &nbsp; BAJAR</div>
+</section>
+
+<!-- ============================================================
+     ZONA NO EDITABLE — botón cerrar y encabezado de carta
+============================================================ -->
+<div id="modal-overlay">
+  <button class="btn-cerrar" onclick="cerrarCarta()" title="Cerrar">✕</button>
+
+  <div id="modal-carta">
+
+    <!-- Encabezado decorativo de la carta -->
+    <div class="carta-header">
+      <p class="carta-subtitulo">— Carta —</p>
+      <div class="carta-nombre">La Mano</div>
+      <!-- EDITABLE: tagline de la carta -->
+      <div class="carta-ornamento">✦ &nbsp; 🍕 &nbsp; ✦</div>
+      <p style="font-family:'Lora',serif; font-style:italic; font-size:0.85rem; color:rgba(255,248,200,0.45); margin-top:0.3rem;">
+        <!-- EDITABLE: subtítulo de la carta -->
+        Toca cada producto para agregarlo al pedido
+      </p>
+    </div>
+
+<!-- ============================================================
+     SECCIÓN 2 — MENÚ COMPLETO
+     EDITABLE: nombres, descripciones y precios de cada producto.
+     Para AGREGAR un ítem: copiar un bloque <div class="menu-item">
+     Para ELIMINAR un ítem: borrar ese bloque completo.
+     Los precios están en $ (pesos uruguayos). Cambialos libremente.
+============================================================ -->
+
+<!-- ══════════════════════════════════════════════
+     🍕  PIZZAS
+══════════════════════════════════════════════ -->
+<div class="menu-seccion open" data-seccion="pizzas">
+  <div class="seccion-titulo" onclick="toggleSeccion(this)">
+    <span class="seccion-emoji">🍕</span>
+    <span class="seccion-nombre">Pizzas</span>
+    <span class="seccion-chevron">▾</span>
+  </div>
+  <div class="seccion-items">
+
+    <!-- EDITABLE: nombre | descripción | precio -->
+    <div class="menu-item" onclick="toggleItem(this)" data-nombre="Pizza Mozzarella" data-precio="390">
+      <div class="item-info">
+        <div class="item-nombre">Mozzarella</div>
+        <div class="item-desc">Salsa de tomate, mozzarella fresca, albahaca y aceite de oliva</div>
+      </div>
+      <div class="item-precio">$390</div>
+    </div>
+
+    <div class="menu-item" onclick="toggleItem(this)" data-nombre="Pizza Napolitana" data-precio="420">
+      <div class="item-info">
+        <div class="item-nombre">Napolitana</div>
+        <div class="item-desc">Tomate, mozzarella, rodajas de tomate fresco, ajo y orégano</div>
+      </div>
+      <div class="item-precio">$420</div>
+    </div>
+
+    <div class="menu-item" onclick="toggleItem(this)" data-nombre="Pizza Fugazzeta" data-precio="410">
+      <div class="item-info">
+        <div class="item-nombre">Fugazzeta</div>
+        <div class="item-desc">Doble mozzarella, cebolla caramelizada y aceitunas verdes</div>
+      </div>
+      <div class="item-precio">$410</div>
+    </div>
+
+    <div class="menu-item" onclick="toggleItem(this)" data-nombre="Pizza La Mano Especial" data-precio="520">
+      <div class="item-info">
+        <div class="item-nombre">La Mano Especial ⭐</div>
+        <div class="item-desc">Tomate, mozzarella, jamón, morrones, aceitunas, huevo y anchoas</div>
+      </div>
+      <div class="item-precio">$520</div>
+    </div>
+
+    <div class="menu-item" onclick="toggleItem(this)" data-nombre="Pizza Cuatro Quesos" data-precio="490">
+      <div class="item-info">
+        <div class="item-nombre">Cuatro Quesos</div>
+        <div class="item-desc">Mozzarella, provolone, roquefort y parmesano sobre base de tomate</div>
+      </div>
+      <div class="item-precio">$490</div>
+    </div>
+
+    <div class="menu-item" onclick="toggleItem(this)" data-nombre="Pizza Jamón y Morrones" data-precio="450">
+      <div class="item-info">
+        <div class="item-nombre">Jamón y Morrones</div>
+        <div class="item-desc">Salsa, mozzarella, jamón cocido y morrones asados</div>
+      </div>
+      <div class="item-precio">$450</div>
+    </div>
+
+    <div class="menu-item" onclick="toggleItem(this)" data-nombre="Pizza Palmito y Choclo" data-precio="440">
+      <div class="item-info">
+        <div class="item-nombre">Palmito y Choclo</div>
+        <div class="item-desc">Base blanca, mozzarella, palmito en trozos y choclo dulce</div>
+      </div>
+      <div class="item-precio">$440</div>
+    </div>
+
+    <div class="menu-item" onclick="toggleItem(this)" data-nombre="Pizza Pepperoni" data-precio="470">
+      <div class="item-info">
+        <div class="item-nombre">Pepperoni</div>
+        <div class="item-desc">Salsa italiana, mozzarella y abundante pepperoni picante</div>
+      </div>
+      <div class="item-precio">$470</div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════
+     🥩  CHIVITOS
+══════════════════════════════════════════════ -->
+<div class="menu-seccion" data-seccion="chivitos">
+  <div class="seccion-titulo" onclick="toggleSeccion(this)">
+    <span class="seccion-emoji">🥩</span>
+    <span class="seccion-nombre">Chivitos</span>
+    <span class="seccion-chevron">▾</span>
+  </div>
+  <div class="seccion-items">
+
+    <div class="menu-item" onclick="toggleItem(this)" data-nombre="Chivito al Pan" data-precio="420">
+      <div class="item-info">
+        <div class="item-nombre">Chivito al Pan</div>
+        <div class="item-desc">Churrasco, jamón, mozzarella, huevo, lechuga, tomate y mayonesa</div>
+      </div>
+      <div class="item-precio">$420</div>
+    </div>
+
+    <div class="menu-item" onclick="toggleItem(this)" data-nombre="Chivito Canadiense" data-precio="480">
+      <div class="item-info">
+        <div class="item-nombre">Canadiense</div>
+        <div class="item-desc">Churrasco, jamón, mozzarella, huevo, morrones, aceitunas, remolacha y mayonesa</div>
+      </div>
+      <div class="item-precio">$480</div>
+    </div>
+
+    <div class="menu-item" onclick="toggleItem(this)" data-nombre="Chivito de Plato" data-precio="500">
+      <div class="item-info">
+        <div class="item-nombre">Chivito de Plato</div>
+        <div class="item-desc">Presentación clásica uruguaya con ensalada, papas fritas y los ingredientes del canadiense</div>
+      </div>
+      <div class="item-precio">$500</div>
+    </div>
+
+    <div class="menu-item" onclick="toggleItem(this)" data-nombre="Chivito Vegetariano" data-precio="390">
+      <div class="item-info">
+        <div class="item-nombre">Chivito Vegetariano</div>
+        <div class="item-desc">Milanesa de berenjena, mozzarella, huevo, morrones asados y pesto</div>
+      </div>
+      <div class="item-precio">$390</div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════
+     🍔  HAMBURGUESAS
+══════════════════════════════════════════════ -->
+<div class="menu-seccion" data-seccion="hamburguesas">
+  <div class="seccion-titulo" onclick="toggleSeccion(this)">
+    <span class="seccion-emoji">🍔</span>
+    <span class="seccion-nombre">Hamburguesas</span>
+    <span class="seccion-chevron">▾</span>
+  </div>
+  <div class="seccion-items">
+
+    <div class="menu-item" onclick="toggleItem(this)" data-nombre="Hamburguesa Clásica" data-precio="360">
+      <div class="item-info">
+        <div class="item-nombre">Clásica</div>
+        <div class="item-desc">Medallón de res, lechuga, tomate, cebolla y ketchup</div>
+      </div>
+      <div class="item-precio">$360</div>
+    </div>
+
+    <div class="menu-item" onclick="toggleItem(this)" data-nombre="Hamburguesa con Queso" data-precio="390">
+      <div class="item-info">
+        <div class="item-nombre">Con Queso</div>
+        <div class="item-desc">Medallón, cheddar fundido, cebolla caramelizada y mostaza</div>
+      </div>
+      <div class="item-precio">$390</div>
+    </div>
+
+    <div class="menu-item" onclick="toggleItem(this)" data-nombre="Hamburguesa La Mano Doble" data-precio="490">
+      <div class="item-info">
+        <div class="item-nombre">La Mano Doble 🔥</div>
+        <div class="item-desc">Doble medallón, doble cheddar, bacon crocante, pepinillos y salsa especial</div>
+      </div>
+      <div class="item-precio">$490</div>
+    </div>
+
+    <div class="menu-item" onclick="toggleItem(this)" data-nombre="Hamburguesa Pollo Crispy" data-precio="410">
+      <div class="item-info">
+        <div class="item-nombre">Pollo Crispy</div>
+        <div class="item-desc">Pechuga empanada crocante, coleslaw, pepinillos y mayonesa de ajo</div>
+      </div>
+      <div class="item-precio">$410</div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════
+     🌭  PANCHOS
+══════════════════════════════════════════════ -->
+<div class="menu-seccion" data-seccion="panchos">
+  <div class="seccion-titulo" onclick="toggleSeccion(this)">
+    <span class="seccion-emoji">🌭</span>
+    <span class="seccion-nombre">Panchos</span>
+    <span class="seccion-chevron">▾</span>
+  </div>
+  <div class="seccion-items">
+
+    <div class="menu-item" onclick="toggleItem(this)" data-nombre="Pancho Clásico" data-precio="180">
+      <div class="item-info">
+        <div class="item-nombre">Clásico</div>
+        <div class="item-desc">Salchicha de viena, ketchup y mostaza</div>
+      </div>
+      <div class="item-precio">$180</div>
+    </div>
+
+    <div class="menu-item" onclick="toggleItem(this)" data-nombre="Pancho Completo" data-precio="220">
+      <div class="item-info">
+        <div class="item-nombre">Completo</div>
+        <div class="item-desc">Salchicha, ketchup, mostaza, mayonesa y cebolla frita</div>
+      </div>
+      <div class="item-precio">$220</div>
+    </div>
+
+    <div class="menu-item" onclick="toggleItem(this)" data-nombre="Pancho con Queso" data-precio="240">
+      <div class="item-info">
+        <div class="item-nombre">Con Queso</div>
+        <div class="item-desc">Salchicha con queso derretido, cebolla y ají molido</div>
+      </div>
+      <div class="item-precio">$240</div>
+    </div>
+
+    <div class="menu-item" onclick="toggleItem(this)" data-nombre="Pancho Triple" data-precio="310">
+      <div class="item-info">
+        <div class="item-nombre">Triple</div>
+        <div class="item-desc">Tres salchichas, queso, panceta y todos los aderezos</div>
+      </div>
+      <div class="item-precio">$310</div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════
+     🍟  FRITAS
+══════════════════════════════════════════════ -->
+<div class="menu-seccion" data-seccion="fritas">
+  <div class="seccion-titulo" onclick="toggleSeccion(this)">
+    <span class="seccion-emoji">🍟</span>
+    <span class="seccion-nombre">Fritas y Extras</span>
+    <span class="seccion-chevron">▾</span>
+  </div>
+  <div class="seccion-items">
+
+    <div class="menu-item" onclick="toggleItem(this)" data-nombre="Papas Fritas Clásicas" data-precio="220">
+      <div class="item-info">
+        <div class="item-nombre">Papas Fritas Clásicas</div>
+        <div class="item-desc">Porción generosa de papas fritas crocantes con sal gruesa</div>
+      </div>
+      <div class="item-precio">$220</div>
+    </div>
+
+    <div class="menu-item" onclick="toggleItem(this)" data-nombre="Papas con Queso y Panceta" data-precio="290">
+      <div class="item-info">
+        <div class="item-nombre">Papas con Queso y Panceta</div>
+        <div class="item-desc">Papas fritas cubiertas con cheddar fundido y panceta crocante</div>
+      </div>
+      <div class="item-precio">$290</div>
+    </div>
+
+    <div class="menu-item" onclick="toggleItem(this)" data-nombre="Papas Rústicas" data-precio="250">
+      <div class="item-info">
+        <div class="item-nombre">Papas Rústicas</div>
+        <div class="item-desc">Papa en gajos con cáscara, salpimentadas y especiadas</div>
+      </div>
+      <div class="item-precio">$250</div>
+    </div>
+
+    <div class="menu-item" onclick="toggleItem(this)" data-nombre="Aros de Cebolla" data-precio="240">
+      <div class="item-info">
+        <div class="item-nombre">Aros de Cebolla</div>
+        <div class="item-desc">Aros rebozados en tempura crocante con salsa de dipping</div>
+      </div>
+      <div class="item-precio">$240</div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════
+     🥪  SÁNDWICHES
+══════════════════════════════════════════════ -->
+<div class="menu-seccion" data-seccion="sandwiches">
+  <div class="seccion-titulo" onclick="toggleSeccion(this)">
+    <span class="seccion-emoji">🥪</span>
+    <span class="seccion-nombre">Sándwiches</span>
+    <span class="seccion-chevron">▾</span>
+  </div>
+  <div class="seccion-items">
+
+    <div class="menu-item" onclick="toggleItem(this)" data-nombre="Sándwich Mixto" data-precio="210">
+      <div class="item-info">
+        <div class="item-nombre">Mixto</div>
+        <div class="item-desc">Jamón cocido y queso en pan lactal tostado</div>
+      </div>
+      <div class="item-precio">$210</div>
+    </div>
+
+    <div class="menu-item" onclick="toggleItem(this)" data-nombre="Sándwich de Milanesa" data-precio="360">
+      <div class="item-info">
+        <div class="item-nombre">Milanesa Completa</div>
+        <div class="item-desc">Milanesa de res, lechuga, tomate, mozzarella y chimichurri en baguette</div>
+      </div>
+      <div class="item-precio">$360</div>
+    </div>
+
+    <div class="menu-item" onclick="toggleItem(this)" data-nombre="Sándwich Club" data-precio="320">
+      <div class="item-info">
+        <div class="item-nombre">Club Sándwich</div>
+        <div class="item-desc">Triple pan, pollo, bacon, lechuga, tomate, huevo y mayonesa</div>
+      </div>
+      <div class="item-precio">$320</div>
+    </div>
+
+    <div class="menu-item" onclick="toggleItem(this)" data-nombre="Sándwich de Lomo" data-precio="400">
+      <div class="item-info">
+        <div class="item-nombre">Lomo al Verdeo</div>
+        <div class="item-desc">Lomo tierno, salsa de verdeo, morrones y queso provolone</div>
+      </div>
+      <div class="item-precio">$400</div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════
+     🍺  CERVEZAS
+══════════════════════════════════════════════ -->
+<div class="menu-seccion" data-seccion="cervezas">
+  <div class="seccion-titulo" onclick="toggleSeccion(this)">
+    <span class="seccion-emoji">🍺</span>
+    <span class="seccion-nombre">Cervezas</span>
+    <span class="seccion-chevron">▾</span>
+  </div>
+  <div class="seccion-items">
+
+    <div class="menu-item" onclick="toggleItem(this)" data-nombre="Patricia Rubia 1L" data-precio="220">
+      <div class="item-info">
+        <div class="item-nombre">Patricia Rubia — 1 Litro</div>
+        <div class="item-desc">La clásica uruguaya, bien fría y con espuma perfecta</div>
+      </div>
+      <div class="item-precio">$220</div>
+    </div>
+
+    <div class="menu-item" onclick="toggleItem(this)" data-nombre="Patricia Rubia 500ml" data-precio="130">
+      <div class="item-info">
+        <div class="item-nombre">Patricia Rubia — 500ml</div>
+        <div class="item-desc">Media botella, perfecta para acompañar</div>
+      </div>
+      <div class="item-precio">$130</div>
+    </div>
+
+    <div class="menu-item" onclick="toggleItem(this)" data-nombre="Zillertal Rubia" data-precio="140">
+      <div class="item-info">
+        <div class="item-nombre">Zillertal Rubia</div>
+        <div class="item-desc">Lata 473ml · Suave y refrescante</div>
+      </div>
+      <div class="item-precio">$140</div>
+    </div>
+
+    <div class="menu-item" onclick="toggleItem(this)" data-nombre="Zillertal Negra" data-precio="150">
+      <div class="item-info">
+        <div class="item-nombre">Zillertal Negra</div>
+        <div class="item-desc">Lata 473ml · Oscura, caramelizada y con cuerpo</div>
+      </div>
+      <div class="item-precio">$150</div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════
+     🍻  CERVEZAS ARTESANALES
+══════════════════════════════════════════════ -->
+<div class="menu-seccion" data-seccion="artesanales">
+  <div class="seccion-titulo" onclick="toggleSeccion(this)">
+    <span class="seccion-emoji">🍻</span>
+    <span class="seccion-nombre">Cervezas Artesanales</span>
+    <span class="seccion-chevron">▾</span>
+  </div>
+  <div class="seccion-items">
+
+    <div class="menu-item" onclick="toggleItem(this)" data-nombre="Artesanal Rubia Americana" data-precio="200">
+      <div class="item-info">
+        <div class="item-nombre">Rubia Americana (IPA)</div>
+        <div class="item-desc">500ml · Lupulada, aromática y de amargor equilibrado</div>
+      </div>
+      <div class="item-precio">$200</div>
+    </div>
+
+    <div class="menu-item" onclick="toggleItem(this)" data-nombre="Artesanal Stout" data-precio="210">
+      <div class="item-info">
+        <div class="item-nombre">Stout de Chocolate</div>
+        <div class="item-desc">500ml · Oscura, notas de café y chocolate amargo</div>
+      </div>
+      <div class="item-precio">$210</div>
+    </div>
+
+    <div class="menu-item" onclick="toggleItem(this)" data-nombre="Artesanal Weizen" data-precio="195">
+      <div class="item-info">
+        <div class="item-nombre">Weizen (Trigo)</div>
+        <div class="item-desc">500ml · Frutal, con levadura y perfume a banana y clavo</div>
+      </div>
+      <div class="item-precio">$195</div>
+    </div>
+
+    <div class="menu-item" onclick="toggleItem(this)" data-nombre="Artesanal Amber Ale" data-precio="200">
+      <div class="item-info">
+        <div class="item-nombre">Amber Ale</div>
+        <div class="item-desc">500ml · Caramelizada, cuerpo medio y final suave</div>
+      </div>
+      <div class="item-precio">$200</div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════
+     🍷  VINOS
+══════════════════════════════════════════════ -->
+<div class="menu-seccion" data-seccion="vinos">
+  <div class="seccion-titulo" onclick="toggleSeccion(this)">
+    <span class="seccion-emoji">🍷</span>
+    <span class="seccion-nombre">Vinos</span>
+    <span class="seccion-chevron">▾</span>
+  </div>
+  <div class="seccion-items">
+
+    <div class="menu-item" onclick="toggleItem(this)" data-nombre="Vino Tinto Tannat (copa)" data-precio="160">
+      <div class="item-info">
+        <div class="item-nombre">Tannat — Copa</div>
+        <div class="item-desc">El emblema uruguayo · Taninos firmes, frutos rojos y larga persistencia</div>
+      </div>
+      <div class="item-precio">$160</div>
+    </div>
+
+    <div class="menu-item" onclick="toggleItem(this)" data-nombre="Vino Tinto Tannat (botella)" data-precio="580">
+      <div class="item-info">
+        <div class="item-nombre">Tannat — Botella</div>
+        <div class="item-desc">750ml · Ideal para compartir con una buena pizza</div>
+      </div>
+      <div class="item-precio">$580</div>
+    </div>
+
+    <div class="menu-item" onclick="toggleItem(this)" data-nombre="Vino Blanco Albariño (copa)" data-precio="160">
+      <div class="item-info">
+        <div class="item-nombre">Albariño — Copa</div>
+        <div class="item-desc">Fresco, cítrico y mineral · Perfecto con pizzas blancas</div>
+      </div>
+      <div class="item-precio">$160</div>
+    </div>
+
+    <div class="menu-item" onclick="toggleItem(this)" data-nombre="Vino Rosado (copa)" data-precio="150">
+      <div class="item-info">
+        <div class="item-nombre">Rosado — Copa</div>
+        <div class="item-desc">Liviano, frutas rojas frescas y final seco</div>
+      </div>
+      <div class="item-precio">$150</div>
+    </div>
+
+    <div class="menu-item" onclick="toggleItem(this)" data-nombre="Sangría de la Casa (jarra)" data-precio="490">
+      <div class="item-info">
+        <div class="item-nombre">Sangría de la Casa — Jarra</div>
+        <div class="item-desc">Vino tinto, frutas de estación, naranja y canela · 1 litro</div>
+      </div>
+      <div class="item-precio">$490</div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════
+     🍮  POSTRES
+══════════════════════════════════════════════ -->
+<div class="menu-seccion" data-seccion="postres">
+  <div class="seccion-titulo" onclick="toggleSeccion(this)">
+    <span class="seccion-emoji">🍮</span>
+    <span class="seccion-nombre">Postres</span>
+    <span class="seccion-chevron">▾</span>
+  </div>
+  <div class="seccion-items">
+
+    <div class="menu-item" onclick="toggleItem(this)" data-nombre="Tiramisú" data-precio="270">
+      <div class="item-info">
+        <div class="item-nombre">Tiramisú</div>
+        <div class="item-desc">Clásico italiano con mascarpone, café y cacao amargo</div>
+      </div>
+      <div class="item-precio">$270</div>
+    </div>
+
+    <div class="menu-item" onclick="toggleItem(this)" data-nombre="Brownie con Helado" data-precio="250">
+      <div class="item-info">
+        <div class="item-nombre">Brownie con Helado</div>
+        <div class="item-desc">Brownie tibio de chocolate con una bocha de vainilla y salsa de caramelo</div>
+      </div>
+      <div class="item-precio">$250</div>
+    </div>
+
+    <div class="menu-item" onclick="toggleItem(this)" data-nombre="Flan Casero" data-precio="190">
+      <div class="item-info">
+        <div class="item-nombre">Flan Casero</div>
+        <div class="item-desc">Con caramelo y crema batida de la casa</div>
+      </div>
+      <div class="item-precio">$190</div>
+    </div>
+
+    <div class="menu-item" onclick="toggleItem(this)" data-nombre="Cheesecake de Frutos Rojos" data-precio="280">
+      <div class="item-info">
+        <div class="item-nombre">Cheesecake de Frutos Rojos</div>
+        <div class="item-desc">Base de galleta, crema de queso y coulis de frambuesa y arándanos</div>
+      </div>
+      <div class="item-precio">$280</div>
+    </div>
+
+    <div class="menu-item" onclick="toggleItem(this)" data-nombre="Copa de Helado Artesanal" data-precio="220">
+      <div class="item-info">
+        <div class="item-nombre">Copa de Helado Artesanal</div>
+        <div class="item-desc">3 bochas a elección · Consultar sabores disponibles</div>
+      </div>
+      <div class="item-precio">$220</div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ============================================================
+     FIN ZONA EDITABLE — MENÚ
+============================================================ -->
+
+  </div><!-- fin modal-carta -->
+</div><!-- fin modal-overlay -->
+
+<!-- Barra carrito -->
+<div id="carrito-bar">
+  <div class="carrito-inner">
+    <div class="carrito-resumen">
+      <div class="carrito-items-list" id="carrito-lista">—</div>
+      <div class="carrito-total" id="carrito-total">$0</div>
+      <button class="btn-limpiar" onclick="limpiarCarrito()">✕ Vaciar</button>
+      <button class="btn-pedir" onclick="abrirModalNombre()">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M11.5 0C5.149 0 0 5.149 0 11.5c0 2.027.532 3.929 1.459 5.573L0 23l6.09-1.432A11.45 11.45 0 0011.5 23C17.851 23 23 17.851 23 11.5S17.851 0 11.5 0z"/></svg>
+        Pedir por WhatsApp
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- Modal nombre -->
+<div id="modal-nombre">
+  <div class="nombre-box">
+    <h3>¿Cómo te llamás?</h3>
+    <p>Para que podamos identificar tu pedido</p>
+    <input type="text" id="input-nombre" placeholder="Tu nombre..." maxlength="40" />
+    <button class="btn-confirmar" onclick="enviarWhatsapp()">
+      Confirmar y enviar pedido →
+    </button>
+  </div>
+</div>
+
+<!-- Toast -->
+<div id="toast"></div>
+
+<!-- ============================================================
+     ██████████████████████████████████████████████████████████
+     ██  ZONA EDITABLE — CONFIGURACIÓN WHATSAPP              ██
+     ██████████████████████████████████████████████████████████
+============================================================ -->
+<script>
+/* ============================================================
+   ⚙️  CONFIGURACIÓN — EDITAR SOLO AQUÍ ABAJO
+   ─────────────────────────────────────────────────────────
+   WHATSAPP_NUMERO:   Número con código de país, sin + ni espacios.
+                      Ejemplo Uruguay: 59899123456
+   NOMBRE_LOCAL:      Nombre que aparecerá en el mensaje de WhatsApp.
+   MENSAJE_EXTRA:     Texto adicional al final del mensaje (opcional).
+============================================================ */
+
+const CONFIG = {
+  WHATSAPP_NUMERO: "59899000000",         // ← CAMBIAR por tu número real
+  NOMBRE_LOCAL:    "Pizzería La Mano",    // ← CAMBIAR si querés
+  MENSAJE_EXTRA:   "¡Gracias por elegirnos! 🍕🔥"  // ← CAMBIAR o dejar vacío ""
+};
+
+/* ============================================================
+   FIN ZONA EDITABLE — no modificar nada debajo de esta línea
+============================================================ */
+</script>
+
+<!-- ============================================================
+     ZONA NO EDITABLE — LÓGICA DE LA APLICACIÓN
+============================================================ -->
+<script>
+// ── Estado del carrito ──
+let carrito = [];
+
+// ── Abrir / cerrar carta ──
+function abrirCarta() {
+  document.getElementById('modal-overlay').classList.add('active');
+  document.body.style.overflow = 'hidden';
+}
+function cerrarCarta() {
+  document.getElementById('modal-overlay').classList.remove('active');
+  document.body.style.overflow = '';
+}
+
+// ── Toggle secciones del menú ──
+function toggleSeccion(header) {
+  const seccion = header.closest('.menu-seccion');
+  seccion.classList.toggle('open');
+}
+
+// ── Seleccionar / deseleccionar ítem ──
+function toggleItem(el) {
+  const nombre = el.dataset.nombre;
+  const precio = parseInt(el.dataset.precio);
+  const idx = carrito.findIndex(i => i.nombre === nombre);
+
+  if (idx === -1) {
+    carrito.push({ nombre, precio });
+    el.classList.add('selected');
+    mostrarToast('✓ Agregado: ' + nombre);
+  } else {
+    carrito.splice(idx, 1);
+    el.classList.remove('selected');
+  }
+  actualizarCarrito();
+}
+
+// ── Actualizar barra carrito ──
+function actualizarCarrito() {
+  const bar = document.getElementById('carrito-bar');
+  if (carrito.length === 0) {
+    bar.classList.remove('visible');
+    return;
+  }
+  bar.classList.add('visible');
+
+  const total = carrito.reduce((s, i) => s + i.precio, 0);
+  document.getElementById('carrito-total').textContent = '$' + total.toLocaleString('es-UY');
+
+  const lista = carrito.map(i => i.nombre).join(' · ');
+  const listaEl = document.getElementById('carrito-lista');
+  listaEl.textContent = lista.length > 60 ? lista.substring(0, 57) + '...' : lista;
+}
+
+// ── Limpiar carrito ──
+function limpiarCarrito() {
+  carrito = [];
+  document.querySelectorAll('.menu-item.selected').forEach(el => el.classList.remove('selected'));
+  actualizarCarrito();
+}
+
+// ── Abrir modal nombre ──
+function abrirModalNombre() {
+  if (carrito.length === 0) { mostrarToast('¡Primero elegí algo del menú!'); return; }
+  document.getElementById('modal-nombre').classList.add('active');
+  setTimeout(() => document.getElementById('input-nombre').focus(), 100);
+}
+
+// ── Cerrar modal nombre al hacer clic afuera ──
+document.getElementById('modal-nombre').addEventListener('click', function(e) {
+  if (e.target === this) this.classList.remove('active');
+});
+
+// ── Enviar por WhatsApp ──
+function enviarWhatsapp() {
+  const nombre = document.getElementById('input-nombre').value.trim();
+  if (!nombre) { mostrarToast('¡Por favor ingresá tu nombre!'); return; }
+
+  const total = carrito.reduce((s, i) => s + i.precio, 0);
+  const fecha = new Date().toLocaleString('es-UY', { dateStyle: 'short', timeStyle: 'short' });
+
+  let msg = `🍕 *NUEVO PEDIDO — ${CONFIG.NOMBRE_LOCAL}*\n`;
+  msg += `──────────────────────\n`;
+  msg += `👤 *Cliente:* ${nombre}\n`;
+  msg += `📅 *Fecha/Hora:* ${fecha}\n`;
+  msg += `──────────────────────\n`;
+  msg += `📋 *Pedido:*\n`;
+  carrito.forEach(item => {
+    msg += `  • ${item.nombre} — $${item.precio.toLocaleString('es-UY')}\n`;
+  });
+  msg += `──────────────────────\n`;
+  msg += `💰 *TOTAL: $${total.toLocaleString('es-UY')}*\n`;
+  if (CONFIG.MENSAJE_EXTRA) msg += `\n${CONFIG.MENSAJE_EXTRA}`;
+
+  const url = `https://wa.me/${CONFIG.WHATSAPP_NUMERO}?text=${encodeURIComponent(msg)}`;
+  window.open(url, '_blank');
+
+  document.getElementById('modal-nombre').classList.remove('active');
+  document.getElementById('input-nombre').value = '';
+}
+
+// ── Enter en input nombre ──
+document.getElementById('input-nombre').addEventListener('keydown', function(e) {
+  if (e.key === 'Enter') enviarWhatsapp();
+});
+
+// ── Toast ──
+function mostrarToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 2200);
+}
+
+// ── Cerrar con Escape ──
+document.addEventListener('keydown', function(e) {
+  if (e.key === 'Escape') {
+    cerrarCarta();
+    document.getElementById('modal-nombre').classList.remove('active');
+  }
+});
+</script>
+<!-- ============================================================
+     FIN ZONA NO EDITABLE
+============================================================ -->
+
+</body>
+</html>
